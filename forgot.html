@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reset password — TicketTide</title><meta name="description" content="Your TicketTide account."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>"></head><body><header class="site"><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">🎟</span>Ticket<span>Tide</span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="events.html" class="">Events</a><a href="venues.html" class="">Venues</a><a href="organizers.html" class="">Sell tickets</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+<a class="iconbtn" href="checkout.html" aria-label="Your cart">🛒<span class="badge" id="cartBadge" style="display:none">0</span></a>
+<span id="authArea"></span><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header><div class="authwrap"><div class="authcard">
+<span class="eyebrow">Account recovery</span><h1>Forgot your password?</h1><p class="sub" style="margin-bottom:24px">Enter the email on your account and we will send a reset link. It expires in 30 minutes.</p>
+<form id="forgotForm" novalidate>
+<div class="field"><label class="fl">Email</label><input class="input" id="fEmail" type="email" required placeholder="you@example.com"><div class="err">Enter a valid email</div></div>
+<button class="btn" type="submit" style="width:100%;justify-content:center">Send reset link</button></form>
+<div id="resetBox" style="display:none;margin-top:26px;border-top:1px dashed var(--line);padding-top:22px">
+<h3 style="margin-bottom:8px">Set a new password</h3><p class="sub" style="margin-bottom:16px">Use the code from your email, then choose a new password.</p>
+<form id="resetForm" novalidate>
+<div class="field"><label class="fl">Reset code</label><input class="input" id="rCode" required placeholder="6-digit code"><div class="err">Enter the code we emailed you</div></div>
+<div class="field"><label class="fl">New password</label><input class="input" id="rPass" type="password" required data-min="8" placeholder="At least 8 characters"><div class="err">Use at least 8 characters</div></div>
+<button class="btn violet" type="submit" style="width:100%;justify-content:center">Reset password</button></form></div>
+<p class="switchline">Remembered it? <a href="login.html">Back to log in</a></p>
+</div></div><footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">🎟</span>Ticket<span>Tide</span></a>
+<p>Bangladesh's friendly way to discover concerts, matches, theatre and festivals — pick your exact seats, pay in minutes, walk in with your phone.</p>
+<form class="news"><input type="email" placeholder="Email for presale alerts" aria-label="Email"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Discover</h4><a href="events.html">All events</a><a href="events.html?cat=Concerts">Concerts</a><a href="events.html?cat=Sports">Sports</a><a href="events.html?cat=Festivals">Festivals</a><a href="venues.html">Venues</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="organizers.html">Sell tickets</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Your account</h4><a href="dashboard.html">My tickets</a><a href="checkout.html">Cart & checkout</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 TicketTide Ltd. All prices include VAT unless stated.</span><span>Secure checkout · Instant e-tickets · Fan-to-fan resale at face value</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+var pendingEmail=null;
+document.getElementById("forgotForm").onsubmit=function(ev){ev.preventDefault();if(!TT.validate(this))return;
+ pendingEmail=document.getElementById("fEmail").value.trim().toLowerCase();
+ var users=TT.store("users")||[];
+ if(!users.some(function(x){return x.email===pendingEmail})){TT.toast("No account with that email","error");return}
+ var code=String(Math.floor(100000+Math.random()*900000));
+ TT.store("resetCode",{email:pendingEmail,codeHash:TT.hash(code),expires:Date.now()+30*60*1000});
+ document.getElementById("resetBox").style.display="block";
+ TT.toast("Reset code sent to "+pendingEmail+" (your code: "+code+")")};
+document.getElementById("resetForm").onsubmit=function(ev){ev.preventDefault();if(!TT.validate(this))return;
+ var saved=TT.store("resetCode");var code=document.getElementById("rCode").value.trim();
+ if(!saved||saved.email!==pendingEmail||Date.now()>saved.expires){TT.toast("That code has expired — request a new one","error");return}
+ if(TT.hash(code)!==saved.codeHash){TT.toast("Incorrect code — check your email","error");return}
+ var users=TT.store("users")||[];
+ users.forEach(function(u){if(u.email===pendingEmail)u.passHash=TT.hash(pendingEmail+":"+document.getElementById("rPass").value)});
+ TT.store("users",users);localStorage.removeItem("tt_resetCode");
+ TT.toast("Password reset ✓ Log in with your new password");
+ setTimeout(function(){location.href="login.html"},900)};
+TT.refreshChrome();
+</script></body></html>

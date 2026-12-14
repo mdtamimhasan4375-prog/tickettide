@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event details & seat map — TicketTide</title><meta name="description" content="Choose your exact seats on the live seat map and check out in minutes."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>"></head><body><header class="site"><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">🎟</span>Ticket<span>Tide</span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="events.html" class="">Events</a><a href="venues.html" class="">Venues</a><a href="organizers.html" class="">Sell tickets</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+<a class="iconbtn" href="checkout.html" aria-label="Your cart">🛒<span class="badge" id="cartBadge" style="display:none">0</span></a>
+<span id="authArea"></span><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header>
+<div class="wrap" id="detailWrap"></div>
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">🎟</span>Ticket<span>Tide</span></a>
+<p>Bangladesh's friendly way to discover concerts, matches, theatre and festivals — pick your exact seats, pay in minutes, walk in with your phone.</p>
+<form class="news"><input type="email" placeholder="Email for presale alerts" aria-label="Email"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Discover</h4><a href="events.html">All events</a><a href="events.html?cat=Concerts">Concerts</a><a href="events.html?cat=Sports">Sports</a><a href="events.html?cat=Festivals">Festivals</a><a href="venues.html">Venues</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="organizers.html">Sell tickets</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Your account</h4><a href="dashboard.html">My tickets</a><a href="checkout.html">Cart & checkout</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 TicketTide Ltd. All prices include VAT unless stated.</span><span>Secure checkout · Instant e-tickets · Fan-to-fan resale at face value</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+var id=new URLSearchParams(location.search).get("id");
+var e=TT.eventById(id)||TT.allEvents()[0];
+document.title=e.title+" — TicketTide";
+var zones=[{name:"VIP Front",rows:["A","B","C"],mult:1.8,note:"Closest to the stage · padded seats"},{name:"Premium",rows:["D","E","F","G"],mult:1.3,note:"Raised view · centre block"},{name:"Standard",rows:["H","J","K","L"],mult:1,note:"Great value · full stage view"}];
+var selected={};
+function seatPrice(z){return Math.round(e.price*z.mult/10)*10}
+function taken(row,num){var seed=0,s=e.id+row+num;for(var i=0;i<s.length;i++)seed=(seed*31+s.charCodeAt(i))%997;return seed%10<3}
+var lineup=e.lineup.map(function(a){return '<span class="artist"><span class="avatar" style="width:38px;height:38px;font-size:.8rem">'+a[0].split(" ").map(function(w){return w[0]}).slice(0,2).join("")+'</span><span>'+a[0]+'<small>'+a[1]+'</small></span></span>'}).join("");
+var similar=TT.allEvents().filter(function(x){return x.id!==e.id&&x.cat===e.cat}).concat(TT.allEvents().filter(function(x){return x.id!==e.id&&x.cat!==e.cat})).slice(0,3);
+document.getElementById("detailWrap").innerHTML=
+'<div class="detailhero"><img src="'+e.img+'" alt="'+e.title+'"><div class="ov"><div><span class="catbadge" style="position:static">'+e.cat+'</span>'+(e.hot?' <span class="hotbadge" style="position:static">🔥 Selling fast</span>':"")+
+'<h1>'+e.title+'</h1><p>📍 '+e.venue+', '+e.city+' &nbsp;·&nbsp; 🗓️ '+TT.fmtDate(e.date)+' &nbsp;·&nbsp; 🕐 '+e.time+' &nbsp;·&nbsp; <span class="rating">★ '+e.rating+'</span> ('+e.reviews.toLocaleString()+' reviews) &nbsp;·&nbsp; 👥 '+e.going.toLocaleString()+' going</p></div></div></div>'+
+'<div class="detailgrid"><div>'+
+'<div class="panel"><h3>About this event</h3><p>'+e.desc+'</p><p style="margin-top:12px">Doors open 90 minutes before showtime. E-tickets are scanned at the gate — keep your phone brightness up. Children under 5 enter free on a lap seat unless stated otherwise.</p></div>'+
+'<div class="panel"><h3>Line-up</h3><div class="lineup">'+lineup+'</div></div>'+
+'<div class="panel"><h3>Choose your seats</h3><p style="margin-bottom:6px">Tap up to 8 seats. Prices include VAT; a small service fee is shown before you pay.</p><div class="stage">S T A G E</div><div id="seatMap"></div>'+
+'<div class="legend"><span><i style="background:var(--card2)"></i>Available</span><span><i style="background:linear-gradient(135deg,var(--accent),#ff7a59);border:none"></i>Your seats</span><span><i style="background:transparent"></i>Sold</span></div></div>'+
+'<div class="panel"><h3>Good to know</h3><div class="meta" style="font-size:.96rem"><span>🎫 Instant e-ticket with QR code</span><span>↔️ Free transfer to a friend anytime</span><span>↩️ Full refund if the event is cancelled</span><span>♿ Step-free access & accessible seating on request</span><span>🅿️ Paid parking at the venue entrance</span></div></div>'+
+'</div><aside><div class="panel summary"><h3>Your seats</h3><div id="selList"><p>No seats selected yet — tap the map to choose.</p></div>'+
+'<div class="sumrow"><span>Tickets</span><b id="sumCount">0</b></div><div class="sumrow"><span>Subtotal</span><b id="sumSub">৳0</b></div><div class="sumrow"><span>Service fee (5%)</span><b id="sumFee">৳0</b></div><div class="sumrow total"><span>Total</span><span id="sumTotal">৳0</span></div>'+
+'<button class="btn" id="toCheckout" style="width:100%;justify-content:center;margin-top:16px" disabled>Add to cart & check out</button>'+
+'<button class="btn ghost" id="wishBtn" style="width:100%;justify-content:center;margin-top:10px">♥ Save to wishlist</button>'+
+'<p style="font-size:.85rem;margin-top:14px;text-align:center">Seats are held for 10 minutes once you reach checkout.</p></div></aside></div>'+
+'<section style="padding-top:14px"><div class="sec-head"><div><h2>You may also like</h2></div></div><div class="grid3">'+similar.map(TT.card).join("")+'</div></section>';
+function renderMap(){
+ document.getElementById("seatMap").innerHTML=zones.map(function(z){
+  var rows=z.rows.map(function(r){var seats="";for(var n=1;n<=14;n++){var key=r+n;var t=taken(r,n);
+   seats+='<button class="seat'+(selected[key]?" sel":"")+'" data-seat="'+key+'" data-zone="'+z.name+'" data-price="'+seatPrice(z)+'" '+(t?"disabled":"")+' title="Row '+r+' Seat '+n+' · '+TT.money(seatPrice(z))+'">'+n+'</button>'}
+   return '<div class="seatrow"><span class="rowlabel">'+r+'</span>'+seats+'<span class="rowlabel">'+r+'</span></div>'}).join("");
+  return '<div class="zone"><div class="zonehead">'+z.name+' <span>'+z.note+' · '+TT.money(seatPrice(z))+'</span></div>'+rows+'</div>'}).join("");
+ TT.$$("#seatMap .seat").forEach(function(b){b.onclick=function(){var key=b.dataset.seat;
+  if(selected[key])delete selected[key];
+  else{if(Object.keys(selected).length>=8){TT.toast("Maximum 8 seats per order","error");return}selected[key]={seat:key,zone:b.dataset.zone,price:+b.dataset.price}}
+  renderMap();renderSummary()}})}
+function renderSummary(){var list=Object.values(selected);var sub=list.reduce(function(a,s){return a+s.price},0);var fee=Math.round(sub*0.05);
+ document.getElementById("selList").innerHTML=list.length?'<div class="seatlist">'+list.map(function(s){return '<span class="seattag">'+s.zone+' · '+s.seat+'</span>'}).join("")+'</div>':'<p>No seats selected yet — tap the map to choose.</p>';
+ document.getElementById("sumCount").textContent=list.length;
+ document.getElementById("sumSub").textContent=TT.money(sub);
+ document.getElementById("sumFee").textContent=TT.money(fee);
+ document.getElementById("sumTotal").textContent=TT.money(sub+fee);
+ document.getElementById("toCheckout").disabled=!list.length}
+document.getElementById("toCheckout").onclick=function(){var cart=TT.cart().filter(function(i){return i.eventId!==e.id});
+ cart.push({eventId:e.id,seats:Object.values(selected),addedAt:Date.now()});TT.store("cart",cart);
+ TT.toast("Seats added — held for 10 minutes ⏳");setTimeout(function(){location.href="checkout.html"},650)};
+document.getElementById("wishBtn").onclick=function(){TT.toggleWish(e.id)};
+renderMap();renderSummary();TT.refreshChrome();
+</script></body></html>

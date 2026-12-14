@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell tickets — TicketTide</title><meta name="description" content="List your event, sell with live seat maps and get paid fast."><link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎟️</text></svg>"></head><body><header class="site"><div class="wrap nav"><a class="logo" href="index.html"><span class="mark">🎟</span>Ticket<span>Tide</span></a>
+<nav id="mainNav"><a href="index.html" class="">Home</a><a href="events.html" class="">Events</a><a href="venues.html" class="">Venues</a><a href="organizers.html" class="active">Sell tickets</a><a href="about.html" class="">About</a></nav><div class="sp"></div>
+<button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+<a class="iconbtn" href="checkout.html" aria-label="Your cart">🛒<span class="badge" id="cartBadge" style="display:none">0</span></a>
+<span id="authArea"></span><button class="iconbtn burger" id="burger" aria-label="Menu">☰</button></div></header>
+<div class="hero" style="padding:56px 0"><div class="wrap grid"><div>
+<span class="eyebrow">For organizers</span><h1>Sell out your show, <span class="grad">without the spreadsheet.</span></h1>
+<p class="lead">List in an afternoon, watch sales live, scan tickets at the door with any phone, and get paid two days after your event. Free to list — a small fee only when tickets sell.</p>
+<div class="stats"><div><b>4,800+</b><span>organizers</span></div><div><b>2 days</b><span>average payout</span></div><div><b>0৳</b><span>listing fee</span></div></div>
+</div><div class="heroimg"><img src="images/conference.jpg" alt="Organizer presenting to a full conference hall" style="height:400px"></div></div></div>
+<section><div class="wrap"><div class="sec-head"><div><h2>Simple, honest pricing</h2><p class="sub">Slide to see what you would take home.</p></div></div>
+<div class="panel" style="margin-bottom:26px"><div class="formgrid">
+<div><label class="fl">Tickets sold: <span id="calcTickets">500</span></label><input type="range" id="calcCount" min="50" max="5000" step="50" value="500"></div>
+<div><label class="fl">Average ticket price: <span id="calcPriceLabel">৳1,000</span></label><input type="range" id="calcPrice" min="300" max="5000" step="100" value="1000"></div>
+</div><div class="sumrow" style="margin-top:14px"><span>Gross sales</span><b id="calcGross"></b></div>
+<div class="sumrow"><span>TicketTide fee (5%)</span><b id="calcFee"></b></div>
+<div class="sumrow total"><span>You receive</span><span id="calcNet"></span></div></div>
+<div class="grid3">
+<div class="plan"><h3>Starter</h3><div class="amt">5%<small style="font-size:1rem;color:var(--muted)"> / ticket</small></div><ul><li>Unlimited events</li><li>Instant e-tickets & QR entry</li><li>Live sales dashboard</li><li>Payout in 2 working days</li></ul><a class="btn ghost" href="#create">Create an event</a></div>
+<div class="plan pop"><span class="catbadge" style="position:static">Most popular</span><h3 style="margin-top:10px">Pro</h3><div class="amt">4%<small style="font-size:1rem;color:var(--muted)"> / ticket</small></div><ul><li>Everything in Starter</li><li>Reserved seating & seat maps</li><li>Promo codes & presales</li><li>Attendee email tools</li><li>Priority support</li></ul><a class="btn" href="#create">Create an event</a></div>
+<div class="plan"><h3>Venue</h3><div class="amt">Custom</div><ul><li>Everything in Pro</li><li>Box office & season tickets</li><li>White-label checkout</li><li>Dedicated account manager</li></ul><a class="btn ghost" href="contact.html">Talk to us</a></div>
+</div></div></section>
+<section id="create" style="padding-top:0"><div class="wrap"><div class="detailgrid" style="margin-top:0">
+<div class="panel"><h3>Create your event</h3><p style="margin-bottom:18px">Fill this in and your event goes on sale immediately — it will appear in the public listings right away.</p>
+<form id="createForm" novalidate><div class="formgrid">
+<div class="field full"><label class="fl">Event title</label><input class="input" id="cTitle" required placeholder="e.g. Rooftop Acoustic Evening"><div class="err">Give your event a title</div></div>
+<div class="field"><label class="fl">Category</label><select class="input" id="cCat"><option>Concerts</option><option>Sports</option><option>Theatre</option><option>Festivals</option><option>Comedy</option><option>Conferences</option><option>Exhibitions</option><option>Film</option><option>Workshops</option></select></div>
+<div class="field"><label class="fl">City</label><select class="input" id="cCity"><option>Dhaka</option><option>Chattogram</option><option>Sylhet</option><option>Khulna</option><option>Rajshahi</option></select></div>
+<div class="field"><label class="fl">Venue</label><input class="input" id="cVenue" required placeholder="Venue name"><div class="err">Venue is required</div></div>
+<div class="field"><label class="fl">Ticket price (৳)</label><input class="input" id="cPrice" type="number" min="0" required placeholder="800"><div class="err">Enter a price</div></div>
+<div class="field"><label class="fl">Date</label><input class="input" id="cDate" type="date" required><div class="err">Pick a date</div></div>
+<div class="field"><label class="fl">Start time</label><input class="input" id="cTime" type="time" required value="19:00"><div class="err">Pick a time</div></div>
+<div class="field full"><label class="fl">Description</label><textarea class="input" id="cDesc" rows="4" required data-min="40" placeholder="Tell fans what makes this event unmissable (at least 40 characters)…"></textarea><div class="err">Write at least 40 characters</div></div>
+</div><br><button class="btn" type="submit">Publish event 🎉</button></form></div>
+<aside><div class="panel summary"><h3>Live preview</h3><div id="preview"></div><p style="font-size:.88rem;margin-top:14px">This is exactly how fans will see your event in listings and search.</p></div></aside>
+</div></div></section>
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="index.html"><span class="mark">🎟</span>Ticket<span>Tide</span></a>
+<p>Bangladesh's friendly way to discover concerts, matches, theatre and festivals — pick your exact seats, pay in minutes, walk in with your phone.</p>
+<form class="news"><input type="email" placeholder="Email for presale alerts" aria-label="Email"><button class="btn small" type="submit">Join</button></form></div>
+<div><h4>Discover</h4><a href="events.html">All events</a><a href="events.html?cat=Concerts">Concerts</a><a href="events.html?cat=Sports">Sports</a><a href="events.html?cat=Festivals">Festivals</a><a href="venues.html">Venues</a></div>
+<div><h4>Company</h4><a href="about.html">About us</a><a href="organizers.html">Sell tickets</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a></div>
+<div><h4>Your account</h4><a href="dashboard.html">My tickets</a><a href="checkout.html">Cart & checkout</a><a href="login.html">Log in</a><a href="signup.html">Create account</a><a href="forgot.html">Reset password</a></div>
+</div><div class="fbottom"><span>© 2026 TicketTide Ltd. All prices include VAT unless stated.</span><span>Secure checkout · Instant e-tickets · Fan-to-fan resale at face value</span></div></div></footer>
+<script src="data.js"></script><script src="app.js"></script><script>
+function calc(){var n=+document.getElementById("calcCount").value,p=+document.getElementById("calcPrice").value;
+ document.getElementById("calcTickets").textContent=n.toLocaleString();
+ document.getElementById("calcPriceLabel").textContent=TT.money(p);
+ document.getElementById("calcGross").textContent=TT.money(n*p);
+ document.getElementById("calcFee").textContent="−"+TT.money(n*p*0.05);
+ document.getElementById("calcNet").textContent=TT.money(n*p*0.95)}
+document.getElementById("calcCount").oninput=calc;document.getElementById("calcPrice").oninput=calc;calc();
+var imgs={Concerts:"images/concert.jpg",Sports:"images/stadium.jpg",Theatre:"images/theatre.jpg",Festivals:"images/festival.jpg",Comedy:"images/comedy.jpg",Conferences:"images/conference.jpg",Exhibitions:"images/art.jpg",Film:"images/cinema.jpg",Workshops:"images/workshop.jpg"};
+function draft(){var t=document.getElementById("cTime").value||"19:00";var h=+t.split(":")[0],m=t.split(":")[1];
+ var time=(h%12||12)+":"+m+" "+(h>=12?"PM":"AM");
+ return{id:"preview",title:document.getElementById("cTitle").value.trim()||"Your event title",cat:document.getElementById("cCat").value,
+ city:document.getElementById("cCity").value,venue:document.getElementById("cVenue").value.trim()||"Your venue",
+ date:document.getElementById("cDate").value||"2027-04-10",time:time,price:+document.getElementById("cPrice").value||800,
+ img:imgs[document.getElementById("cCat").value],rating:5.0,reviews:0,going:0,hot:false}}
+function preview(){document.getElementById("preview").innerHTML=TT.card(draft());TT.refreshChrome()}
+["cTitle","cCat","cCity","cVenue","cPrice","cDate","cTime"].forEach(function(i){document.getElementById(i).addEventListener("input",preview)});
+preview();
+document.getElementById("createForm").onsubmit=function(ev){ev.preventDefault();if(!TT.validate(this))return;
+ var d=draft();d.id="custom-"+Date.now().toString(36);d.desc=document.getElementById("cDesc").value.trim();
+ d.lineup=[["Your line-up","To be announced"]];
+ var list=TT.store("customEvents")||[];list.unshift(d);TT.store("customEvents",list);
+ TT.toast("Your event is live 🎉 Redirecting to its page…");
+ setTimeout(function(){location.href="event.html?id="+d.id},900)};
+TT.refreshChrome();
+</script></body></html>
